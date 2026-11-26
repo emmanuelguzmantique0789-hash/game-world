@@ -50,186 +50,244 @@ function AddGame({ onAgregar, onCancelar, juegoEditar }) {
     });
   };
 
+  const inputEstilo =
+    "w-full px-4 py-3 bg-[#09090f] border border-gray-700 rounded-xl text-white outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition";
+
   return (
-    <div className="panel-juego">
+    <div className="min-h-screen bg-[#09090f] px-4 py-10 text-white">
 
-      <button
-        type="button"
-        className="volver-juego"
-        onClick={onCancelar}
-      >
-        <FaArrowLeft /> Volver al catálogo
-      </button>
+      <div className="max-w-4xl mx-auto">
 
-      <div className="encabezado-formulario">
-        <div className="icono-formulario">
-          <FaGamepad />
-        </div>
+        {/* VOLVER */}
+        <button
+          type="button"
+          onClick={onCancelar}
+          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gray-800 text-blue-300 hover:bg-gray-700 transition mb-8"
+        >
+          <FaArrowLeft />
+          Volver al catálogo
+        </button>
 
-        <div>
-          <h2>{juegoEditar ? "Editar videojuego" : "Nuevo videojuego"}</h2>
+        {/* ENCABEZADO */}
+        <div className="flex items-center gap-4 mb-8">
 
-          <p>
-            {juegoEditar
-              ? "Actualiza la información de tu videojuego."
-              : "Registra un nuevo videojuego en GAMEWORLD."}
-          </p>
-        </div>
-      </div>
+          <div className="flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-900/40 border border-blue-800 text-blue-400 text-3xl">
+            <FaGamepad />
+          </div>
 
-      <form onSubmit={manejarEnvio} className="form-juego">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-bold text-blue-400">
+              {juegoEditar ? "Editar videojuego" : "Nuevo videojuego"}
+            </h2>
 
-        <div className="seccion-formulario">
-          <h3>Información general</h3>
-
-          <div className="grid-formulario">
-
-            <div className="campo-juego">
-              <label>Nombre del juego</label>
-              <input
-                name="title"
-                value={formulario.title}
-                onChange={manejarCambio}
-                placeholder="Ej. Minecraft"
-                required
-              />
-            </div>
-
-            <div className="campo-juego">
-              <label>Desarrollador</label>
-              <input
-                name="developer"
-                value={formulario.developer}
-                onChange={manejarCambio}
-                placeholder="Ej. Mojang Studios"
-                required
-              />
-            </div>
-
-            <div className="campo-juego">
-              <label>Plataforma</label>
-              <input
-                name="platform"
-                value={formulario.platform}
-                onChange={manejarCambio}
-                placeholder="Ej. PC, PlayStation"
-                required
-              />
-            </div>
-
-            <div className="campo-juego">
-              <label>Categoría</label>
-              <input
-                name="category"
-                value={formulario.category}
-                onChange={manejarCambio}
-                placeholder="Ej. Aventura"
-                required
-              />
-            </div>
-
-            <div className="campo-juego">
-              <label>Año de lanzamiento</label>
-              <input
-                name="year"
-                type="number"
-                value={formulario.year}
-                onChange={manejarCambio}
-                min="1970"
-                max="2100"
-                placeholder="Ej. 2025"
-                required
-              />
-            </div>
-
+            <p className="text-gray-400 mt-2">
+              {juegoEditar
+                ? "Modifica los datos de tu videojuego."
+                : "Completa los datos para registrar un juego."}
+            </p>
           </div>
         </div>
 
-        <div className="seccion-formulario">
-          <h3>Descripción</h3>
+        {/* FORMULARIO */}
+        <form
+          onSubmit={manejarEnvio}
+          className="bg-[#111827] border border-gray-800 rounded-2xl p-5 md:p-8 shadow-xl"
+        >
 
-          <div className="campo-juego">
-            <label>Descripción del videojuego</label>
+          {/* INFORMACIÓN GENERAL */}
+          <div className="mb-8">
+
+            <h3 className="text-lg font-bold text-blue-300 border-b border-gray-800 pb-4 mb-6">
+              Información general
+            </h3>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+              <div>
+                <label className="block text-sm font-semibold text-gray-300 mb-2">
+                  Nombre del juego
+                </label>
+
+                <input
+                  name="title"
+                  value={formulario.title}
+                  onChange={manejarCambio}
+                  placeholder="Ej. Minecraft"
+                  className={inputEstilo}
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-gray-300 mb-2">
+                  Desarrollador
+                </label>
+
+                <input
+                  name="developer"
+                  value={formulario.developer}
+                  onChange={manejarCambio}
+                  placeholder="Ej. Mojang Studios"
+                  className={inputEstilo}
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-gray-300 mb-2">
+                  Plataforma
+                </label>
+
+                <input
+                  name="platform"
+                  value={formulario.platform}
+                  onChange={manejarCambio}
+                  placeholder="Ej. PC"
+                  className={inputEstilo}
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-gray-300 mb-2">
+                  Categoría
+                </label>
+
+                <input
+                  name="category"
+                  value={formulario.category}
+                  onChange={manejarCambio}
+                  placeholder="Ej. Aventura"
+                  className={inputEstilo}
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-gray-300 mb-2">
+                  Año de lanzamiento
+                </label>
+
+                <input
+                  name="year"
+                  type="number"
+                  value={formulario.year}
+                  onChange={manejarCambio}
+                  min="1970"
+                  max="2100"
+                  placeholder="Ej. 2025"
+                  className={inputEstilo}
+                  required
+                />
+              </div>
+
+            </div>
+          </div>
+
+          {/* DESCRIPCIÓN */}
+          <div className="mb-8">
+
+            <h3 className="text-lg font-bold text-blue-300 border-b border-gray-800 pb-4 mb-6">
+              Descripción
+            </h3>
+
+            <label className="block text-sm font-semibold text-gray-300 mb-2">
+              Descripción del videojuego
+            </label>
 
             <textarea
               name="description"
               value={formulario.description}
               onChange={manejarCambio}
-              placeholder="Escribe una descripción del videojuego..."
+              placeholder="Describe el videojuego..."
+              className={`${inputEstilo} min-h-[140px] resize-y`}
               required
             />
           </div>
-        </div>
 
-        <div className="seccion-formulario">
-          <h3>Contenido multimedia</h3>
+          {/* MULTIMEDIA */}
+          <div className="mb-8">
 
-          <div className="campo-juego">
-            <label>
-              <FaImage /> URL de la imagen
-            </label>
+            <h3 className="text-lg font-bold text-blue-300 border-b border-gray-800 pb-4 mb-6">
+              Contenido multimedia
+            </h3>
 
-            <input
-              name="image"
-              type="url"
-              value={formulario.image}
-              onChange={manejarCambio}
-              placeholder="https://..."
-              required
-            />
+            <div className="mb-6">
 
-            {formulario.image && (
-              <div className="vista-imagen">
-                <img
-                  src={formulario.image}
-                  alt="Vista previa"
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
-                />
-              </div>
-            )}
+              <label className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
+                <FaImage className="text-blue-400" />
+                URL de la imagen
+              </label>
+
+              <input
+                name="image"
+                type="url"
+                value={formulario.image}
+                onChange={manejarCambio}
+                placeholder="https://..."
+                className={inputEstilo}
+                required
+              />
+
+              {formulario.image && (
+                <div className="mt-4 bg-black/30 border border-gray-700 rounded-xl overflow-hidden">
+                  <img
+                    src={formulario.image}
+                    alt="Vista previa del juego"
+                    className="w-full max-h-72 object-contain"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
+                  />
+                </div>
+              )}
+            </div>
+
+            <div>
+
+              <label className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
+                <FaYoutube className="text-red-400" />
+                ID del video de YouTube
+              </label>
+
+              <input
+                name="video"
+                value={formulario.video}
+                onChange={manejarCambio}
+                placeholder="Ej. dQw4w9WgXcQ"
+                className={inputEstilo}
+              />
+
+              <p className="text-xs text-gray-500 mt-2">
+                Escribe únicamente el ID del video.
+              </p>
+            </div>
+
           </div>
 
-          <div className="campo-juego">
-            <label>
-              <FaYoutube /> ID del video de YouTube
-            </label>
+          {/* BOTONES */}
+          <div className="flex flex-col-reverse sm:flex-row justify-end gap-4 border-t border-gray-800 pt-6">
 
-            <input
-              name="video"
-              value={formulario.video}
-              onChange={manejarCambio}
-              placeholder="Ej. dQw4w9WgXcQ"
-            />
+            <button
+              type="button"
+              onClick={onCancelar}
+              className="px-6 py-3 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 font-semibold transition"
+            >
+              Cancelar
+            </button>
 
-            <small>
-              Ingresa solamente el ID del video, no el enlace completo.
-            </small>
+            <button
+              type="submit"
+              className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition"
+            >
+              <FaSave />
+              {juegoEditar ? "Guardar cambios" : "Agregar juego"}
+            </button>
+
           </div>
-        </div>
 
-        <div className="acciones-formulario">
-
-          <button
-            type="button"
-            className="cancelar-juego"
-            onClick={onCancelar}
-          >
-            Cancelar
-          </button>
-
-          <button
-            type="submit"
-            className="guardar-juego"
-          >
-            <FaSave />
-            {juegoEditar ? "Guardar cambios" : "Agregar juego"}
-          </button>
-
-        </div>
-
-      </form>
+        </form>
+      </div>
     </div>
   );
 }

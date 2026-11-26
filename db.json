@@ -1,4 +1,3 @@
-
 {
   "games": [
     {
@@ -24,15 +23,15 @@
       "video": "QkkoHAzjnUs"
     },
     {
-      "id": "3",
       "title": "The Witcher 3: Wild Hunt",
       "developer": "CD Projekt Red",
-      "platform": "PC",
+      "platform": "PC, consola",
       "category": "RPG",
       "year": 2015,
       "description": "Una aventura de fantasía en un mundo abierto donde se sigue la historia de Geralt de Rivia.",
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/header.jpg",
-      "video": "c0i88t0Kacs"
+      "video": "c0i88t0Kacs",
+      "id": "3"
     },
     {
       "id": "4",
@@ -46,7 +45,6 @@
       "video": "8X2kIfS6fb8"
     },
     {
-      "id": "5",
       "title": "Red Dead Redemption 2",
       "developer": "Rockstar Games",
       "platform": "PC",
@@ -54,7 +52,8 @@
       "year": 2018,
       "description": "Una aventura ambientada en el lejano oeste con un mundo abierto lleno de exploración.",
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg",
-      "video": "eaW0tYpxyp0"
+      "video": "eaW0tYpxyp0",
+      "id": "5"
     },
     {
       "id": "6",
@@ -66,6 +65,18 @@
       "description": "Un videojuego de acertijos en el que se utilizan portales para resolver desafíos.",
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/620/header.jpg",
       "video": "tax4eH3L3b0"
+    },
+    {
+      "title": "FIFA World Cup: Launch Edition",
+      "developer": "Refactor Games / Delphi Interactive (publicado junto a Netflix Games)",
+      "platform": "Netflix Games (Smart TV, PC y dispositivos móviles usando el celular como mando)",
+      "category": "Deportes / Simulación de fútbol",
+      "year": 2026,
+      "description": " Videojuego oficial con licencia de la Copa Mundial de la FIFA 2026 diseñado para jugabilidad rápida y accesible desde la nube con suscripción a Netflix. Incluye las 48 selecciones clasificadas, 16 estadios oficiales, más de 1.200 futbolistas y modos para un jugador o multijugador local de hasta 4 personas.",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtTDadKxUs7s4eTbwFbQCi2ADBx1knEdRl07vi6p1d1g&s=10",
+      "video": "2DKfNjlS1lM",
+      "id": "xGaZcMGHSmY"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
