@@ -1,0 +1,484 @@
+
+/* ============================= */
+/*         GAMEWORLD             */
+/* ============================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #09090f;
+  color: white;
+}
+
+/* ============================= */
+/*          NAVBAR               */
+/* ============================= */
+
+nav {
+  background-color: #111827;
+  border-bottom: 1px solid #1e3a8a;
+}
+
+nav a {
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #60a5fa;
+}
+
+/* ============================= */
+/*       BANNER PRINCIPAL        */
+/* ============================= */
+
+#inicio {
+  background: linear-gradient(
+    to bottom,
+    #172554,
+    #09090f
+  );
+}
+
+#inicio h2 {
+  line-height: 1.2;
+}
+
+/* ============================= */
+/*         CATEGORÍAS            */
+/* ============================= */
+
+#categorias button {
+  transition: 0.3s;
+}
+
+#categorias button:hover {
+  transform: translateY(-2px);
+}
+
+/* ============================= */
+/*          BUSCADOR              */
+/* ============================= */
+
+#juegos input {
+  transition: 0.3s;
+}
+
+#juegos input:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* ============================= */
+/*          TARJETAS              */
+/* ============================= */
+
+#juegos .grid > div {
+  transition: transform 0.3s, border 0.3s, box-shadow 0.3s;
+}
+
+#juegos .grid > div:hover {
+  transform: translateY(-5px);
+  border-color: #3b82f6;
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.12);
+}
+
+#juegos .grid img {
+  transition: transform 0.4s;
+}
+
+#juegos .grid > div:hover img {
+  transform: scale(1.03);
+}
+
+/* ============================= */
+/*          BOTONES               */
+/* ============================= */
+
+button {
+  transition: 0.3s;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* ============================= */
+/*         MODAL JUEGO            */
+/* ============================= */
+
+.modal-juego {
+  background-color: #111827;
+  border: 1px solid #1e3a8a;
+  border-radius: 15px;
+}
+
+/* ============================= */
+/*         FORMULARIO             */
+/* ============================= */
+
+.panel-juego {
+  max-width: 950px;
+  margin: 40px auto;
+  padding: 35px;
+  background: linear-gradient(145deg, #111827, #0b1120);
+  border: 1px solid #1e3a8a;
+  border-radius: 20px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35);
+  color: white;
+}
+
+/* BOTÓN VOLVER */
+
+.volver-juego {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #172033;
+  color: #93c5fd;
+  border: 1px solid #263b60;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.volver-juego:hover {
+  background: #1e3a8a;
+  color: white;
+}
+
+/* ENCABEZADO */
+
+.encabezado-formulario {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 30px 0;
+}
+
+.icono-formulario {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1e3a8a;
+  color: #60a5fa;
+  border-radius: 16px;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.encabezado-formulario h2 {
+  font-size: 28px;
+  font-weight: bold;
+  color: #60a5fa;
+  margin: 0;
+}
+
+.encabezado-formulario p {
+  color: #9ca3af;
+  margin-top: 6px;
+}
+
+/* SECCIONES */
+
+.seccion-formulario {
+  background: #0b1220;
+  border: 1px solid #1f2937;
+  padding: 24px;
+  border-radius: 15px;
+  margin-bottom: 22px;
+}
+
+.seccion-formulario h3 {
+  font-size: 18px;
+  font-weight: bold;
+  color: #93c5fd;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+
+/* GRID DE CAMPOS */
+
+.grid-formulario {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* CAMPOS */
+
+.campo-juego {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.campo-juego:last-child {
+  margin-bottom: 0;
+}
+
+.campo-juego label {
+  color: #dbeafe;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.campo-juego label svg {
+  margin-right: 7px;
+}
+
+.campo-juego input,
+.campo-juego textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 10px;
+  border: 1px solid #374151;
+  background: #111827;
+  color: white;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.campo-juego input:focus,
+.campo-juego textarea:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.campo-juego input::placeholder,
+.campo-juego textarea::placeholder {
+  color: #6b7280;
+}
+
+.campo-juego textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.campo-juego small {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+/* VISTA PREVIA DE IMAGEN */
+
+.vista-imagen {
+  margin-top: 10px;
+  border: 1px solid #263b60;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #080d18;
+}
+
+.vista-imagen img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  display: block;
+}
+
+/* BOTONES DEL FORMULARIO */
+
+.acciones-formulario {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.cancelar-juego,
+.guardar-juego {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.cancelar-juego {
+  background: #1f2937;
+  border: 1px solid #374151;
+  color: #d1d5db;
+}
+
+.cancelar-juego:hover {
+  background: #374151;
+}
+
+.guardar-juego {
+  background: #2563eb;
+  border: 1px solid #3b82f6;
+  color: white;
+}
+
+.guardar-juego:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+/* ============================= */
+/*            FOOTER              */
+/* ============================= */
+
+footer {
+  border-top: 1px solid #1f2937;
+}
+
+/* ============================= */
+/*          RESPONSIVE             */
+/* ============================= */
+
+@media (max-width: 650px) {
+  .panel-juego {
+    margin: 20px 12px;
+    padding: 20px;
+  }
+
+  .grid-formulario {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .encabezado-formulario {
+    align-items: flex-start;
+  }
+
+  .encabezado-formulario h2 {
+    font-size: 22px;
+  }
+
+  .seccion-formulario {
+    padding: 18px;
+  }
+
+  .acciones-formulario {
+    flex-direction: column-reverse;
+  }
+
+  .cancelar-juego,
+  .guardar-juego {
+    width: 100%;
+  }
+}
+
+/* CORRECCIÓN VISUAL DEL FORMULARIO GAMEWORLD */
+
+.panel-juego {
+  display: block !important;
+  width: calc(100% - 40px) !important;
+  max-width: 950px !important;
+  margin: 40px auto !important;
+  padding: 35px !important;
+  background: #111827 !important;
+  color: #ffffff !important;
+  border: 1px solid #1e40af !important;
+  border-radius: 20px !important;
+}
+
+.panel-juego * {
+  box-sizing: border-box;
+}
+
+.panel-juego h2 {
+  color: #60a5fa !important;
+  font-size: 28px !important;
+  font-weight: bold !important;
+}
+
+.panel-juego p {
+  color: #9ca3af !important;
+}
+
+.panel-juego form {
+  display: block !important;
+  width: 100%;
+}
+
+.panel-juego .grid-formulario {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 20px !important;
+}
+
+.panel-juego .campo-juego {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  gap: 10px !important;
+  margin-bottom: 18px !important;
+}
+
+.panel-juego .campo-juego label {
+  display: block !important;
+  color: #dbeafe !important;
+  font-size: 14px !important;
+  font-weight: bold !important;
+}
+
+.panel-juego .campo-juego input,
+.panel-juego .campo-juego textarea {
+  display: block !important;
+  width: 100% !important;
+  padding: 13px !important;
+  background: #09090f !important;
+  color: white !important;
+  border: 1px solid #374151 !important;
+  border-radius: 10px !important;
+  font-size: 14px !important;
+}
+
+.panel-juego .campo-juego textarea {
+  min-height: 130px !important;
+}
+
+.panel-juego .seccion-formulario {
+  display: block !important;
+  width: 100% !important;
+  background: #0b1220 !important;
+  padding: 25px !important;
+  border: 1px solid #1f2937 !important;
+  border-radius: 15px !important;
+  margin-bottom: 22px !important;
+}
+
+.panel-juego .seccion-formulario h3 {
+  color: #93c5fd !important;
+  font-size: 18px !important;
+  font-weight: bold !important;
+  margin-bottom: 20px !important;
+}
+
+.panel-juego .acciones-formulario {
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 15px !important;
+}
+
+.panel-juego button {
+  cursor: pointer;
+  font-size: 14px;
+}
+
+@media (max-width: 650px) {
+  .panel-juego {
+    padding: 20px !important;
+  }
+
+  .panel-juego .grid-formulario {
+    grid-template-columns: 1fr !important;
+  }
+
+  .panel-juego .acciones-formulario {
+    flex-direction: column-reverse !important;
+  }
+}

@@ -1,0 +1,71 @@
+
+{
+  "games": [
+    {
+      "id": "1",
+      "title": "Minecraft",
+      "developer": "Mojang Studios",
+      "platform": "PC",
+      "category": "Supervivencia",
+      "year": 2011,
+      "description": "Un videojuego de construcción, exploración y supervivencia en un mundo de bloques.",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJe9UbN2Qn_oxxSvmBnxH7dk14Y06AbNRD_Gmp5k1dlg&s=10",
+      "video": "MmB9b5njVbA"
+    },
+    {
+      "id": "2",
+      "title": "Grand Theft Auto V",
+      "developer": "Rockstar Games",
+      "platform": "PC",
+      "category": "Acción",
+      "year": 2013,
+      "description": "Un videojuego de mundo abierto ambientado en Los Santos.",
+      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg",
+      "video": "QkkoHAzjnUs"
+    },
+    {
+      "id": "3",
+      "title": "The Witcher 3: Wild Hunt",
+      "developer": "CD Projekt Red",
+      "platform": "PC",
+      "category": "RPG",
+      "year": 2015,
+      "description": "Una aventura de fantasía en un mundo abierto donde se sigue la historia de Geralt de Rivia.",
+      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/header.jpg",
+      "video": "c0i88t0Kacs"
+    },
+    {
+      "id": "4",
+      "title": "Cyberpunk 2077",
+      "developer": "CD Projekt Red",
+      "platform": "PC",
+      "category": "RPG",
+      "year": 2020,
+      "description": "Un videojuego de mundo abierto ambientado en una ciudad futurista llamada Night City.",
+      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg",
+      "video": "8X2kIfS6fb8"
+    },
+    {
+      "id": "5",
+      "title": "Red Dead Redemption 2",
+      "developer": "Rockstar Games",
+      "platform": "PC",
+      "category": "Aventura",
+      "year": 2018,
+      "description": "Una aventura ambientada en el lejano oeste con un mundo abierto lleno de exploración.",
+      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg",
+      "video": "eaW0tYpxyp0"
+    },
+    {
+      "id": "6",
+      "title": "Portal 2",
+      "developer": "Valve",
+      "platform": "PC",
+      "category": "Puzzle",
+      "year": 2011,
+      "description": "Un videojuego de acertijos en el que se utilizan portales para resolver desafíos.",
+      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/620/header.jpg",
+      "video": "tax4eH3L3b0"
+    }
+  ]
+}
